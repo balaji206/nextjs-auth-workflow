@@ -1,10 +1,16 @@
-import Navbar from "../Navbar";
+"use client";
 
-export default function MainLayout({ children }) {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1 p-6 bg-gray-100">{children}</main>
+const MainLayout = ({ navbar, sidebar, children, footer }) => (
+  <div className="flex flex-col min-h-screen">
+    {navbar}
+
+    <div className="flex flex-1">
+      {sidebar}
+      <main className="flex-1 p-6 bg-gray-50">{children}</main>
     </div>
-  );
-}
+
+    {footer}
+  </div>
+);
+
+export default MainLayout;
