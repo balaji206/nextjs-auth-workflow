@@ -1,13 +1,24 @@
 import "../styles/globals.css";
 import { Providers } from "@/utils/provider";
+
+// 🔥 Database connection
 import connectToDatabase from "@/utils/mongodb";
 
-export default function RootLayout({ children }) {
+// 🔥 Import your User model to test it
+import User from "../app/models/user"
 
-  // 🔥 Test MongoDB connection (runs once on server)
-  connectToDatabase()
-    .then(() => console.log("🔥 MongoDB connection established"))
-    .catch((err) => console.error("❌ MongoDB connection failed:", err));
+export default async function RootLayout({ children }) {
+
+  // --- DATABASE + MODEL TESTING ---
+  try {
+    await connectToDatabase();
+    console.log("🔥 MongoDB connection established");
+
+    console.log("📌 User model loaded successfully:", !!User);
+  } catch (err) {
+    console.error("❌ MongoDB connection failed:", err);
+  }
+  // --- END TESTING ---
 
   return (
     <html lang="en">
